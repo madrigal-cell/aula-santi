@@ -4,11 +4,11 @@
 // Uso: <script>window.AULA_ALUMNO = 'Mario';</script>
 //      <script src="https://madrigal-cell.github.io/aula-santi/cargador.js"></script>
 (function () {
-  var V = '7';
+  var V = '8';
   var base = document.currentScript.src.replace(/cargador\.js.*$/, '');
   document.write('<link rel="stylesheet" href="' + base + 'styles.css?v=' + V + '">');
   ['config.js', 'contenido/lengua.js', 'contenido/mates.js', 'contenido/medio.js', 'contenido/medio-u2.js', 'contenido/medio-poblacion.js', 'contenido/ingles.js',
-   'contenido/frances.js', 'deberes.js', 'app.js'].forEach(function (f) {
+   'contenido/frances.js', 'deberes.js', 'contenido/mates-fracciones.js', 'app.js'].forEach(function (f) {
     document.write('<script src="' + base + f + '?v=' + V + '"><\/script>');
   });
 })();
