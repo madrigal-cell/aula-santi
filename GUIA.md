@@ -20,6 +20,7 @@ Copia de todo en Google Drive: `Mi unidad/CLAUDE/AULA SANTI`.
 | `contenido/lengua.js`, `mates.js`, `medio.js`, `frances.js` | Temas de cada asignatura |
 | `contenido/medio-u2.js` | Medio · Unidad 2 “La salud” (las unidades nuevas pueden ir en archivo propio; añadirlo a la lista de `cargador.js`) |
 | `contenido/medio-poblacion.js` | Medio · “La población” (págs. 52-54 + definiciones del cuaderno en inglés) |
+| `contenido/mates-fracciones.js` | Mates · Fracciones (págs. 56-57) y Fracción de una cantidad. Define `barraFraccion(k, n, color)` para dibujar barras y además añade sus deberes y su examen con `unshift`: por eso se carga **después** de `deberes.js` en `cargador.js` |
 | `contenido/ingles.js` | Vacío: Inglés se estudia en **English Fox** (repo `madrigal-cell/english-fox`, archivo `content.js`) |
 | `deberes.js` | Deberes, exámenes y unidad de inglés que están dando |
 
@@ -58,3 +59,4 @@ Generadores de Mates (`generar: [['nombre', cuántos]]`): valorPosicion, redonde
 - Observado en sus cuadernos: escribe “como suena” (francés: an, tua, cat, quing, veint; inglés: hapi, poteito). Reforzar ortografía con preguntas de escribir.
 - 09/11/2026: Medio U2 “La salud” (págs. 16-19) en `contenido/medio-u2.js`, dos temas; examen el 12/11.
 - 24/11/2026: Medio “La población” (págs. 52-54 + cuaderno en inglés) en `contenido/medio-poblacion.js`, tres temas; examen sorpresa la semana del 24 al 27/11 (`fecha: null`, ponerle fecha o quitarlo cuando se haga). En el cuaderno, birth rate estaba mal copiado (“being/living” en vez de “born”) y faltas de inglés (mortaliti, peon, palace, diferent, teir). Pendiente: el cuaderno pide “estudiarse cuatro provincias por día”.
+- 08/12/2026: Mates “Aprendo fracciones” (págs. 56-57) y “Fracción de una cantidad” en `contenido/mates-fracciones.js`, dos temas; examen el 09/12. Dos exámenes tipo cole en Deberes. En el ej. 1 de la pág. 56 Santi hizo bien 1/4, 3/8 y 5/6.
