@@ -12,6 +12,57 @@
 //   temas:['mates-1','mates-2'], notas:'Entra la página 24', nota:null }
 
 AULA.deberes = [
+  { id: 'medio-u7-mapas', materia: 'medio', para: '2026-12-10', titulo: '🗺️ Juego de mapas · provincias, comunidades y países de la UE',
+    enunciado: '<div class="aprende"><p>Para el examen tienes que saberte <b>las provincias y las comunidades autónomas de España</b> y <b>los 27 países de la Unión Europea</b> (solo el nombre del país, sin capitales).</p>' +
+      '<p style="text-align:center;margin:14px 0"><a class="btn" style="display:inline-block;padding:12px 18px;border-radius:12px;background:#2e9e5b;color:#fff;font-weight:700;text-decoration:none" href="https://madrigal-cell.github.io/aula-santi/juegos/mapas.html?nombre=' + encodeURIComponent(AULA.alumno) + '" target="_blank">🎮 Abrir el juego de mapas</a></p>' +
+      '<ol><li>Empieza en <b>📖 Explorar</b>: toca las comunidades de la lista y mira sus provincias.</li><li>Juega a <b>📍 ¿Dónde está?</b> por partes: elige una comunidad en “Practicar” (empieza por Andalucía) hasta sacar ⭐⭐⭐.</li><li>Luego <b>🏛️ ¿De qué comunidad es?</b> y <b>🗺️ Busca la comunidad</b> con todas.</li><li>Cambia a <b>🇪🇺 Unión Europea</b> y haz lo mismo con los países.</li><li>Termina con <b>✍️ Escríbela</b> para no fallar en la ortografía (Ávila, Cáceres, Bélgica, Rumanía… ¡llevan tilde!).</li></ol>' +
+      '<div class="ojo">En el cuaderno pone que hay que estudiarse <b>cuatro provincias por día</b>. Como el examen es mañana, hoy haz rondas cortas por comunidades.</div></div>'
+  },
+  { id: 'medio-u7-examen-1', materia: 'medio', para: '2026-12-10', titulo: '📝 Examen tipo cole 1 · Territorio, política y UE',
+    enunciado: '<div class="aprende">' +
+      '<div class="ojo">✏️ Hazlo en una hoja, <b>con lápiz y sin mirar el libro</b>. Escribe el número de cada pregunta y tu nombre arriba. Tiempo: unos 45 minutos. Cuando acabes, dale la hoja a papá para que la corrija.</div>' +
+      '<ol>' +
+      '<li><b>(1 punto)</b> Escribe el nombre de tu municipio, tu provincia y tu comunidad autónoma.</li>' +
+      '<li><b>(1 punto)</b> ¿Cuáles son las tres principales instituciones de una comunidad autónoma? ¿De qué se encarga cada una?</li>' +
+      '<li><b>(1,5 puntos)</b> ¿Qué es un municipio? ¿Quién forma el ayuntamiento? Escribe dos servicios municipales.</li>' +
+      '<li><b>(1,5 puntos)</b> ¿Cuáles son los tres poderes del Estado español? ¿Qué hace cada uno?</li>' +
+      '<li><b>(1 punto)</b> ¿Qué es la Constitución española? ¿En qué año se aprobó?</li>' +
+      '<li><b>(1 punto)</b> Escribe las 8 provincias de Andalucía.</li>' +
+      '<li><b>(1,5 puntos)</b> ¿Qué tienen en común los países de la Unión Europea? Escribe tres cosas.</li>' +
+      '<li><b>(1,5 puntos)</b> Escribe el nombre de <b>diez países</b> de la Unión Europea.</li>' +
+      '</ol></div>',
+    solucion: '<ol><li>Mairena del Aljarafe · Sevilla · Andalucía.</li><li>Parlamento autonómico (leyes autonómicas), Consejo de Gobierno (administración) y Tribunal Superior de Justicia (justicia, el máximo órgano de justicia en la comunidad).</li><li>Un territorio formado por una o varias localidades. El alcalde o la alcaldesa y los concejales y las concejalas. Salud pública, fuerza policial, limpieza…</li><li>Legislativo: elabora y aprueba las leyes y controla al Gobierno. Judicial: juzga a quienes incumplen las leyes. Ejecutivo: aplica las leyes y gobierna el país.</li><li>La ley suprema, que recoge los derechos y deberes de la ciudadanía. En 1978.</li><li>Almería, Cádiz, Córdoba, Granada, Huelva, Jaén, Málaga y Sevilla.</li><li>Moneda común (el euro), libre circulación de personas (viajar, vivir o trabajar) y tarjeta sanitaria europea.</li><li>Cualquiera de los 27: Alemania, Austria, Bélgica, Bulgaria, Chipre, Croacia, Dinamarca, Eslovaquia, Eslovenia, España, Estonia, Finlandia, Francia, Grecia, Hungría, Irlanda, Italia, Letonia, Lituania, Luxemburgo, Malta, Países Bajos, Polonia, Portugal, República Checa, Rumanía, Suecia.</li></ol>'
+  },
+  { id: 'medio-u7-examen-2', materia: 'medio', para: '2026-12-10', titulo: '📝 Examen tipo cole 2 · Territorio, política y UE',
+    enunciado: '<div class="aprende">' +
+      '<div class="ojo">✏️ Hazlo en una hoja, <b>con lápiz y sin mirar el libro</b>. Escribe el número de cada pregunta y tu nombre arriba. Tiempo: unos 45 minutos. Cuando acabes, dale la hoja a papá para que la corrija.</div>' +
+      '<ol>' +
+      '<li><b>(1 punto)</b> ¿Qué es una provincia? ¿Cuántas hay en España? ¿Quién la gobierna?</li>' +
+      '<li><b>(1 punto)</b> ¿Cuántas comunidades autónomas y ciudades autónomas hay? ¿Cuáles son las ciudades autónomas?</li>' +
+      '<li><b>(1,5 puntos)</b> Copia y completa:<table><tr><th>Poder</th><th>¿Quién lo forma?</th></tr><tr><td>Legislativo</td><td>__________</td></tr><tr><td>Judicial</td><td>__________</td></tr><tr><td>Ejecutivo</td><td>__________</td></tr></table></li>' +
+      '<li><b>(1,5 puntos)</b> Escribe los tres símbolos del Estado español y un dato de cada uno.</li>' +
+      '<li><b>(1 punto)</b> ¿Qué es la monarquía parlamentaria? ¿Quiénes son los reyes de España?</li>' +
+      '<li><b>(1,5 puntos)</b> Escribe <b>a qué comunidad autónoma</b> pertenece cada provincia: Cáceres · Valladolid · Girona · Toledo · Huesca · Lugo · Alicante · Vizcaya</li>' +
+      '<li><b>(1,5 puntos)</b> Une cada institución europea con su función:<table><tr><td>Parlamento Europeo</td><td>Poder ejecutivo</td></tr><tr><td>Consejo de la UE</td><td>Garantizar la aplicación de las leyes</td></tr><tr><td>Comisión Europea</td><td>Poder legislativo</td></tr><tr><td>Tribunal de Justicia</td><td>Representar a los países y coordinar las políticas</td></tr></table></li>' +
+      '<li><b>(1 punto)</b> ¿Cuántos habitantes tenía Europa en 2021? Escribe dos características de su población.</li>' +
+      '</ol></div>',
+    solucion: '<ol><li>El conjunto de municipios relacionados entre sí. 50. La diputación provincial.</li><li>17 comunidades autónomas y 2 ciudades autónomas: Ceuta y Melilla.</li><li>Legislativo: Congreso (350 diputados) y Senado (265 senadores). Judicial: Tribunales Superiores de Justicia y Tribunal Constitucional. Ejecutivo: presidente o presidenta y ministros y ministras.</li><li>Bandera (Carlos III, 1785), escudo (escudos de los reinos más importantes de la Edad Media) e himno nacional (“Marcha Real”, siglo XVIII).</li><li>Forma de gobierno en la que la jefatura del Estado la tiene un rey o una reina. Felipe VI y Letizia.</li><li>Cáceres → Extremadura · Valladolid → Castilla y León · Girona → Cataluña · Toledo → Castilla-La Mancha · Huesca → Aragón · Lugo → Galicia · Alicante → Comunidad Valenciana · Vizcaya → País Vasco.</li><li>Parlamento → legislativo · Consejo → representar y coordinar · Comisión → ejecutivo · Tribunal → aplicación de las leyes.</li><li>750,3 millones. Elevada inmigración, envejecimiento y desigual distribución (las zonas urbanas son las más pobladas).</li></ol>'
+  },
+  { id: 'medio-u7-examen-3', materia: 'medio', para: '2026-12-10', titulo: '📝 Examen tipo cole 3 · Toda la unidad',
+    enunciado: '<div class="aprende">' +
+      '<div class="ojo">✏️ Hazlo en una hoja, <b>con lápiz y sin mirar el libro</b>. Escribe el número de cada pregunta y tu nombre arriba. Tiempo: unos 45 minutos. Cuando acabes, dale la hoja a papá para que la corrija.</div>' +
+      '<ol>' +
+      '<li><b>(1 punto)</b> ¿Qué es la población? ¿Y la demografía?</li>' +
+      '<li><b>(1,5 puntos)</b> En un pueblo nacen 90 personas, fallecen 110, llegan 60 inmigrantes y se van 15 emigrantes. Calcula el crecimiento natural y el crecimiento real.</li>' +
+      '<li><b>(1 punto)</b> <i>In English</i>: write the definition of <b>immigration</b> and <b>emigration</b>.</li>' +
+      '<li><b>(1 punto)</b> Escribe <b>V</b> o <b>F</b> y corrige las falsas:<br>a) El Senado tiene 350 senadores.<br>b) Cada comunidad autónoma tiene un Estatuto de Autonomía.<br>c) La diputación gobierna el municipio.<br>d) Suiza es de la Unión Europea.</li>' +
+      '<li><b>(1,5 puntos)</b> Escribe las provincias de: <b>Galicia</b>, <b>País Vasco</b> y <b>Castilla-La Mancha</b>.</li>' +
+      '<li><b>(1,5 puntos)</b> ¿Cuáles son los fines de la Unión Europea? ¿Qué es la libre circulación de personas?</li>' +
+      '<li><b>(1 punto)</b> ¿Qué institución europea tiene 750 eurodiputados? ¿Y cuál tiene un juez o jueza por país?</li>' +
+      '<li><b>(1,5 puntos)</b> Escribe los países de la UE que limitan con España y con Alemania.</li>' +
+      '</ol></div>',
+    solucion: '<ol><li>Población: conjunto de personas que viven en un determinado lugar. Demografía: estudio de la población y su evolución.</li><li>CN = 90 − 110 = −20. CR = −20 + 60 − 15 = 25.</li><li>Immigration: arrival of people from different places. Emigration: departure of people from their places.</li><li>a) F: tiene 265 (los 350 son del Congreso). b) V. c) F: gobierna la provincia; el municipio lo gobierna el ayuntamiento. d) F: Suiza no es de la UE.</li><li>Galicia: A Coruña, Lugo, Ourense, Pontevedra. País Vasco: Álava, Vizcaya, Guipúzcoa. Castilla-La Mancha: Albacete, Ciudad Real, Cuenca, Guadalajara, Toledo.</li><li>Establecer normas y leyes comunes y mantener una posición importante en el mundo, favoreciendo su desarrollo económico y social. Poder viajar, vivir o trabajar en otro país de la UE.</li><li>El Parlamento Europeo. El Tribunal de Justicia.</li><li>Con España: Portugal y Francia. Con Alemania: Dinamarca, Polonia, República Checa, Austria, Francia, Luxemburgo, Bélgica y Países Bajos.</li></ol>'
+  },
   { id: 'medio-poblacion-examen-1', materia: 'medio', para: '2026-11-25', titulo: '📝 Examen tipo cole 1 · La población',
     enunciado: '<div class="aprende">' +
       '<div class="ojo">✏️ Hazlo en una hoja, <b>con lápiz y sin mirar el libro</b>. Escribe el número de cada pregunta y tu nombre arriba. Tiempo: unos 45 minutos. Cuando acabes, dale la hoja a papá para que la corrija.</div>' +
@@ -102,9 +153,9 @@ AULA.deberes = [
 ];
 
 AULA.examenes = [
-  { id: 'medio-poblacion', materia: 'medio', fecha: null, titulo: '⚡ Examen SORPRESA esta semana · La población',
-    temas: ['medio-poblacion-estudio', 'medio-poblacion-trabajo', 'medio-poblacion-ingles'],
-    notas: '¡Puede caer cualquier día hasta el viernes 27! Entran las págs. 52, 53 y 54 del libro: población y demografía, padrón, Registro Civil y censo, variables demográficas, crecimiento natural y real, densidad, población y trabajo y migraciones. Lo del cuaderno (birth rate, mortality, immigration, emigration) hay que sabérselo <b>en inglés</b>. En Deberes tienes 3 exámenes tipo cole para hacer en papel.' },
+  { id: 'medio-u7', materia: 'medio', fecha: '2026-12-10', titulo: 'Unidad 7 · ¿Cómo organizamos a tanta gente?',
+    temas: ['medio-poblacion-estudio', 'medio-poblacion-trabajo', 'medio-poblacion-ingles', 'medio-u7-territorio', 'medio-u7-politica', 'medio-u7-europa'],
+    notas: 'Págs. 51-57 del libro: la población (págs. 52-54), la organización del territorio (pág. 55), la organización política de España (pág. 56) y Europa y la Unión Europea (págs. 51 y 57). Hay que saberse las <b>provincias y comunidades autónomas</b> y los <b>27 países de la UE</b> (sin capitales): practica en el <a href="https://madrigal-cell.github.io/aula-santi/juegos/mapas.html" target="_blank"><b>🗺️ Juego de mapas</b></a>. Lo del cuaderno (birth rate, mortality, immigration, emigration) va <b>en inglés</b>. En Deberes tienes exámenes tipo cole para hacer en papel.' },
   { id: 'medio-u2', materia: 'medio', fecha: '2026-11-12', titulo: 'Unidad 2 · La salud',
     temas: ['medio-u2-salud', 'medio-u2-enfrentamos'],
     notas: 'Págs. 16-19 del libro: salud y enfermedad, enfermedades infecciosas y no infecciosas, agentes infecciosos, diagnóstico (signos y síntomas), tratamiento, prevención y sistema sanitario. En Deberes tienes 3 exámenes tipo cole para hacer en papel.' },
