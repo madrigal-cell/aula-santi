@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Juego de mapas · España y la Unión Europea</title>
+<style>
+  :root { --verde:#2e9e5b; --verde-claro:#d9f2e3; --azul:#2f7de1; --rojo:#e4572e; --amarillo:#ffc93c; --tinta:#1f2a37; --gris:#6b7280; --fondo:#f4f8f5; --mar:#cfe6f5; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--fondo); color:var(--tinta); }
+  header { background:var(--verde); color:#fff; padding:12px 16px 0; }
+  header h1 { margin:0 0 4px; font-size:1.25rem; }
+  header p { margin:0 0 10px; opacity:.9; font-size:.9rem; }
+  .volver { color:#fff; font-size:.85rem; }
+  .mapas { display:flex; gap:6px; }
+  .mapas button { flex:1; border:0; border-radius:12px 12px 0 0; padding:10px 8px; font-size:1rem; font-weight:700; background:rgba(255,255,255,.25); color:#fff; cursor:pointer; }
+  .mapas button.on { background:var(--fondo); color:var(--verde); }
+  main { max-width:1100px; margin:0 auto; padding:12px; }
+  .modos { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .modos button { border:2px solid var(--verde); background:#fff; color:var(--verde); border-radius:999px; padding:7px 12px; font-size:.92rem; font-weight:700; cursor:pointer; }
+  .modos button.on { background:var(--verde); color:#fff; }
+  .filtro { display:flex; align-items:center; gap:8px; margin-bottom:10px; font-size:.92rem; flex-wrap:wrap; }
+  .filtro select { font-size:.95rem; padding:6px 8px; border-radius:8px; border:1px solid #bbb; }
+  .zona { display:grid; grid-template-columns: 1fr 320px; gap:12px; align-items:start; }
+  @media (max-width: 820px) { .zona { grid-template-columns: 1fr; } }
+  .mapa-caja { position:relative; background:var(--mar); border-radius:16px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.08); touch-action:none; }
+  svg { display:block; width:100%; height:auto; max-height:78vh; user-select:none; }
+  .zona-mapa path.t { stroke:#fff; stroke-width:.8; stroke-linejoin:round; cursor:pointer; transition: fill .15s; }
+  .zona-mapa path.t:hover { filter:brightness(1.08); }
+  .zona-mapa path.fuera { fill:#e3e3e3; stroke:#fff; stroke-width:.6; }
+  .zona-mapa circle.peq { fill:transparent; stroke:#1f2a37; stroke-width:1.2; stroke-dasharray:3 2; cursor:pointer; }
+  .zona-mapa .borde { fill:none; stroke:#7a8a99; stroke-width:1; stroke-dasharray:5 4; }
+  .zona-mapa text { font-size:11px; font-weight:700; fill:#1f2a37; paint-order:stroke; stroke:#fff; stroke-width:2.5px; pointer-events:none; text-anchor:middle; }
+  .zona-mapa path.objetivo { fill:var(--amarillo) !important; stroke:#1f2a37; stroke-width:1.6; }
+  .zona-mapa path.bien { fill:#3fbf6f !important; }
+  .zona-mapa path.mal { fill:#f28b82 !important; }
+  .zona-mapa path.revela { animation: parpadeo .5s 4 alternate; fill:var(--azul) !important; }
+  @keyframes parpadeo { from { opacity:1 } to { opacity:.35 } }
+  .zoom { position:absolute; right:8px; top:8px; display:flex; flex-direction:column; gap:4px; }
+  .zoom button { width:38px; height:38px; border-radius:10px; border:0; background:#fff; font-size:1.2rem; font-weight:700; box-shadow:0 1px 4px rgba(0,0,0,.2); cursor:pointer; }
+  .panel { background:#fff; border-radius:16px; padding:14px; box-shadow:0 2px 8px rgba(0,0,0,.08); }
+  .marcador { display:flex; justify-content:space-between; font-weight:700; margin-bottom:8px; font-size:.95rem; }
+  .pregunta { font-size:1.15rem; margin:6px 0 10px; line-height:1.35; }
+  .pregunta b { color:var(--verde); font-size:1.3rem; }
+  .opciones { display:grid; gap:8px; }
+  .opciones button { padding:11px; border-radius:12px; border:2px solid #d6dde3; background:#fff; font-size:1.02rem; font-weight:600; cursor:pointer; text-align:left; }
+  .opciones button.ok { border-color:#3fbf6f; background:#e3f7ea; }
+  .opciones button.ko { border-color:var(--rojo); background:#fde4dc; }
+  .escribe { display:flex; gap:6px; }
+  .escribe input { flex:1; font-size:1.1rem; padding:10px; border-radius:10px; border:2px solid #d6dde3; }
+  .btn { border:0; border-radius:12px; padding:11px 14px; font-size:1rem; font-weight:700; background:var(--verde); color:#fff; cursor:pointer; }
+  .btn.sec { background:#eef2f5; color:var(--tinta); }
+  .aviso { margin-top:10px; padding:10px; border-radius:10px; font-weight:600; display:none; }
+  .aviso.ok { display:block; background:#e3f7ea; color:#1d6b3c; }
+  .aviso.ko { display:block; background:#fde4dc; color:#8a2b12; }
+  .aviso.info { display:block; background:#e6effb; color:#1d4f8f; }
+  .ficha { font-size:1rem; line-height:1.5; }
+  .ficha h3 { margin:0 0 6px; color:var(--verde); }
+  .lista { max-height:420px; overflow:auto; margin-top:8px; }
+  .lista details { border-bottom:1px solid #eef; padding:5px 0; }
+  .lista summary { cursor:pointer; font-weight:700; display:flex; align-items:center; gap:8px; }
+  .lista .punto { width:14px; height:14px; border-radius:4px; display:inline-block; flex:none; }
+  .lista ul { margin:4px 0 4px 22px; padding:0; }
+  .lista li { cursor:pointer; }
+  .estrellas { font-size:1.8rem; letter-spacing:2px; text-align:center; margin:8px 0; }
+  .final h3 { margin:0; text-align:center; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .chip { background:#fde4dc; border-radius:999px; padding:4px 10px; font-size:.85rem; }
+  .record { font-size:.85rem; color:var(--gris); margin-top:6px; }
+  .truco { background:#fff7dc; border-radius:10px; padding:8px 10px; font-size:.9rem; margin-top:10px; }
+  .toggle { font-size:.9rem; display:flex; align-items:center; gap:6px; margin-top:8px; }
+</style>
+<script src="datos-espana.js?v=1"></script>
+<script src="datos-ue.js?v=1"></script>
+</head>
+<body>
+<header>
+  <a class="volver" id="volver" href="https://madrigal-cell.github.io/aula-santi/">← Volver al aula</a>
+  <h1>🗺️ Juego de mapas</h1>
+  <p id="saludo">Aprende las provincias, las comunidades autónomas y los países de la Unión Europea.</p>
+  <div class="mapas">
+    <button data-mapa="es" class="on">🇪🇸 España</button>
+    <button data-mapa="ue">🇪🇺 Unión Europea</button>
+  </div>
+</header>
+<main>
+  <div class="modos" id="modos"></div>
+  <div class="filtro" id="filtro"></div>
+  <div class="zona">
+    <div class="mapa-caja" id="caja">
+      <svg id="svg" class="zona-mapa"></svg>
+      <div class="zoom"><button id="zmas">+</button><button id="zmenos">−</button><button id="zreset">⤢</button></div>
+    </div>
+    <div class="panel" id="panel"></div>
+  </div>
+</main>
+<script>
+const ES = window.MAPA_ES;
+const UE = window.MAPA_UE;
+
+// ---------- Datos ----------
+const COLORES = {
+  'Andalucía':'#7cc576','Aragón':'#f6c85f','Asturias':'#9fd3e6','Islas Baleares':'#d4a5e8','Canarias':'#f4a582',
+  'Cantabria':'#c6e48b','Castilla-La Mancha':'#ffd59e','Castilla y León':'#a3c4f3','Cataluña':'#f7a1b5','Ceuta':'#e05d5d',
+  'Extremadura':'#8fd1a7','Galicia':'#b5b2e8','La Rioja':'#f9e07f','Comunidad de Madrid':'#ff8c69','Melilla':'#e05d5d',
+  'Región de Murcia':'#e9c46a','Navarra':'#90be6d','País Vasco':'#77c3c3','Comunidad Valenciana':'#f3a6d1'
+};
+const CAPITAL = {
+  'Andalucía':'Sevilla','Aragón':'Zaragoza','Asturias':'Oviedo','Islas Baleares':'Palma','Canarias':'Santa Cruz de Tenerife y Las Palmas de Gran Canaria (la comparten)',
+  'Cantabria':'Santander','Castilla-La Mancha':'Toledo','Castilla y León':'Valladolid','Cataluña':'Barcelona','Ceuta':'Ceuta',
+  'Extremadura':'Mérida','Galicia':'Santiago de Compostela','La Rioja':'Logroño','Comunidad de Madrid':'Madrid','Melilla':'Melilla',
+  'Región de Murcia':'Murcia','Navarra':'Pamplona','País Vasco':'Vitoria-Gasteiz','Comunidad Valenciana':'Valencia'
+};
+const CIUDADES = ['Ceuta','Melilla'];
+const CCAA = Object.keys(COLORES).filter(c => !CIUDADES.includes(c)).sort((a,b)=>a.localeCompare(b,'es'));
+const PEQUENOS = { 'Ceuta':12, 'Melilla':12, 'Malta':10, 'Luxemburgo':8 };
+
+// ---------- Utilidades ----------
+const $ = s => document.querySelector(s);
+const params = new URLSearchParams(location.search);
+const NOMBRE = params.get('nombre') || 'Santi';
+if (params.get('nombre')) {
+  $('#saludo').textContent = '¡Hola, ' + NOMBRE + '! Aprende las provincias, las comunidades autónomas y los países de la Unión Europea.';
+  $('#volver').href = 'https://madrigal-cell.github.io/aula-' + NOMBRE.toLowerCase() + '/';
+}
+const CLAVE = 'juegoMapas.' + NOMBRE + '.v1';
+let guardado = {};
+try { guardado = JSON.parse(localStorage.getItem(CLAVE) || '{}'); } catch (e) { guardado = {}; }
+function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(guardado)); } catch (e) {} }
+const quita = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-zñ ]/g,' ').replace(/\s+/g,' ').trim();
+const baraja = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+// ---------- Estado ----------
+let mapa = 'es', modo = 'explorar', filtro = 'todas', etiquetas = false;
+let ronda = null;
+
+const MODOS = {
+  es: [
+    ['explorar','📖 Explorar'], ['donde','📍 ¿Dónde está?'], ['cual','❓ ¿Qué provincia es?'],
+    ['comunidad','🏛️ ¿De qué comunidad es?'], ['dondeCA','🗺️ Busca la comunidad'], ['escribe','✍️ Escríbela']
+  ],
+  ue: [
+    ['explorar','📖 Explorar'], ['donde','📍 ¿Dónde está?'], ['cual','❓ ¿Qué país es?'], ['escribe','✍️ Escríbelo']
+  ]
+};
+
+function datos() { return mapa === 'es' ? ES : UE; }
+function zonas() { return datos().p.filter(p => mapa === 'es' || p.n); }
+function zonasFiltro() {
+  let z = zonas();
+  if (mapa === 'es' && filtro !== 'todas') z = z.filter(p => p.c === filtro || (filtro === 'ciudades' && CIUDADES.includes(p.c)));
+  return z;
+}
+
+// ---------- Mapa ----------
+let vb = null;
+function pintaMapa() {
+  const d = datos(), svg = $('#svg');
+  vb = [0, 0, d.W, d.H];
+  svg.setAttribute('viewBox', vb.join(' '));
+  let h = '';
+  d.p.forEach((p, i) => {
+    if (mapa === 'ue' && !p.n) h += '<path class="fuera" d="' + p.d + '"/>';
+    else h += '<path class="t" data-i="' + i + '" d="' + p.d + '"/>';
+  });
+  d.p.forEach((p, i) => { if (p.n && PEQUENOS[p.n]) h += '<circle class="peq" data-i="' + i + '" cx="' + p.x + '" cy="' + p.y + '" r="' + PEQUENOS[p.n] + '"/>'; });
+  if (d.borde) h += '<path class="borde" d="' + d.borde + '"/>';
+  h += '<g id="etiquetas"></g>';
+  svg.innerHTML = h;
+  colorea();
+}
+function colorea() {
+  document.querySelectorAll('#svg path.t').forEach(el => {
+    const p = datos().p[el.dataset.i];
+    el.classList.remove('objetivo','bien','mal','revela');
+    let fill;
+    if (mapa === 'es') {
+      const enFiltro = filtro === 'todas' || p.c === filtro || (filtro === 'ciudades' && CIUDADES.includes(p.c));
+      fill = (modo === 'explorar' || modo === 'dondeCA' || enFiltro) ? COLORES[p.c] : '#e8ece9';
+      if (modo !== 'explorar' && modo !== 'dondeCA' && enFiltro) fill = '#9fd5ae';
+    } else fill = modo === 'explorar' ? '#5b8def' : '#7fa6ee';
+    el.style.fill = fill;
+  });
+  pintaEtiquetas();
+}
+function pintaEtiquetas(solo) {
+  const g = $('#etiquetas'); if (!g) return;
+  let h = '';
+  if (etiquetas || solo) datos().p.forEach(p => {
+    if (!p.n) return;
+    if (solo && !solo.includes(p.n)) return;
+    h += '<text x="' + p.x + '" y="' + (p.y + 3) + '">' + p.n + '</text>';
+  });
+  g.innerHTML = h;
+}
+function marca(nombre, clase) {
+  datos().p.forEach((p, i) => { if (p.n === nombre) { const el = document.querySelector('#svg path.t[data-i="' + i + '"]'); if (el) el.classList.add(clase); } });
+}
+function marcaComunidad(ca, clase) { datos().p.forEach(p => { if (p.c === ca) marca(p.n, clase); }); }
+function limpia(clases) { document.querySelectorAll('#svg path.t').forEach(el => el.classList.remove(...clases)); }
+
+// Zoom y arrastre
+function aplicaVB() { $('#svg').setAttribute('viewBox', vb.join(' ')); }
+function zoom(f) {
+  const d = datos(), cx = vb[0] + vb[2] / 2, cy = vb[1] + vb[3] / 2;
+  let w = Math.min(d.W, Math.max(d.W / 6, vb[2] / f)), h = w * d.H / d.W;
+  vb = [Math.max(0, Math.min(d.W - w, cx - w / 2)), Math.max(0, Math.min(d.H - h, cy - h / 2)), w, h]; aplicaVB();
+}
+$('#zmas').onclick = () => zoom(1.6);
+$('#zmenos').onclick = () => zoom(1 / 1.6);
+$('#zreset').onclick = () => { const d = datos(); vb = [0, 0, d.W, d.H]; aplicaVB(); };
+let arrastre = null, movido = false;
+$('#svg').addEventListener('pointerdown', e => { arrastre = { x: e.clientX, y: e.clientY, vb: vb.slice() }; movido = false; });
+window.addEventListener('pointermove', e => {
+  if (!arrastre) return;
+  const r = $('#svg').getBoundingClientRect(), k = vb[2] / r.width;
+  const dx = (e.clientX - arrastre.x) * k, dy = (e.clientY - arrastre.y) * k;
+  if (Math.abs(e.clientX - arrastre.x) + Math.abs(e.clientY - arrastre.y) > 6) movido = true;
+  if (!movido || vb[2] >= datos().W) return;
+  const d = datos();
+  vb[0] = Math.max(0, Math.min(d.W - vb[2], arrastre.vb[0] - dx));
+  vb[1] = Math.max(0, Math.min(d.H - vb[3], arrastre.vb[1] - dy));
+  aplicaVB();
+});
+window.addEventListener('pointerup', () => { arrastre = null; });
+$('#svg').addEventListener('click', e => {
+  if (movido) return;
+  const el = e.target.closest('[data-i]'); if (!el) return;
+  toca(datos().p[el.dataset.i]);
+});
+
+// ---------- Interfaz ----------
+function pintaModos() {
+  $('#modos').innerHTML = MODOS[mapa].map(m => '<button data-m="' + m[0] + '" class="' + (m[0] === modo ? 'on' : '') + '">' + m[1] + '</button>').join('');
+  document.querySelectorAll('#modos button').forEach(b => b.onclick = () => { modo = b.dataset.m; inicia(); });
+  if (mapa === 'es' && modo !== 'dondeCA') {
+    $('#filtro').innerHTML = '<label>Practicar: <select id="selFiltro"><option value="todas">Todas las provincias (50 + Ceuta y Melilla)</option>' +
+      CCAA.map(c => '<option value="' + c + '">' + c + ' (' + ES.p.filter(p => p.c === c).length + ')</option>').join('') +
+      '<option value="ciudades">Ceuta y Melilla</option></select></label>' +
+      '<label class="toggle"><input type="checkbox" id="chkEt"' + (etiquetas ? ' checked' : '') + '> Mostrar nombres</label>';
+    $('#selFiltro').value = filtro;
+    $('#selFiltro').onchange = e => { filtro = e.target.value; inicia(); };
+    $('#chkEt').onchange = e => { etiquetas = e.target.checked; pintaEtiquetas(); };
+  } else {
+    $('#filtro').innerHTML = '<label class="toggle"><input type="checkbox" id="chkEt"' + (etiquetas ? ' checked' : '') + '> Mostrar nombres</label>';
+    $('#chkEt').onchange = e => { etiquetas = e.target.checked; pintaEtiquetas(); };
+  }
+}
+
+function inicia() {
+  pintaModos();
+  colorea();
+  if (modo === 'explorar') return explorar();
+  nuevaRonda();
+}
+
+// ---------- Explorar ----------
+function explorar() {
+  ronda = null;
+  if (mapa === 'es') {
+    $('#panel').innerHTML = '<div class="ficha"><h3>Toca una provincia</h3><p>Verás su nombre, su comunidad autónoma y la capital de la comunidad.</p></div>' +
+      '<div class="truco">📌 España tiene <b>50 provincias</b>, <b>17 comunidades autónomas</b> y <b>2 ciudades autónomas</b> (Ceuta y Melilla). Cada color es una comunidad.</div>' +
+      '<div class="lista">' + CCAA.concat(CIUDADES).map(c => '<details><summary><span class="punto" style="background:' + COLORES[c] + '"></span>' + c +
+        (CIUDADES.includes(c) ? '' : ' · ' + ES.p.filter(p => p.c === c).length) + '</summary><div>Capital: <b>' + CAPITAL[c] + '</b></div><ul>' +
+        ES.p.filter(p => p.c === c).map(p => '<li data-n="' + p.n + '">' + p.n + '</li>').join('') + '</ul></details>').join('') + '</div>';
+    document.querySelectorAll('.lista details').forEach(dt => dt.addEventListener('toggle', () => {
+      if (!dt.open) return;
+      const c = dt.querySelector('summary').textContent.split(' · ')[0];
+      limpia(['objetivo']); marcaComunidad(c, 'objetivo');
+      pintaEtiquetas(ES.p.filter(p => p.c === c).map(p => p.n));
+    }));
+    document.querySelectorAll('.lista li').forEach(li => li.onclick = () => toca(ES.p.find(p => p.n === li.dataset.n)));
+  } else {
+    $('#panel').innerHTML = '<div class="ficha"><h3>Toca un país</h3><p>Los países <b style="color:#3f6fd6">azules</b> son los <b>27 de la Unión Europea</b>. Los grises no son de la UE.</p></div>' +
+      '<div class="truco">💡 Los tres más pequeños están marcados con un círculo: <b>Luxemburgo</b>, <b>Malta</b> (isla al sur de Italia) y <b>Chipre</b> (isla al este, cerca de Asia).</div>' +
+      '<div class="lista"><ul>' + UE.p.filter(p => p.n).map(p => p.n).sort((a, b) => a.localeCompare(b, 'es')).map(n => '<li data-n="' + n + '">' + n + '</li>').join('') + '</ul></div>';
+    document.querySelectorAll('.lista li').forEach(li => li.onclick = () => toca(UE.p.find(p => p.n === li.dataset.n)));
+  }
+}
+function fichaExplorar(p) {
+  limpia(['objetivo']); marca(p.n, 'objetivo');
+  if (!etiquetas) pintaEtiquetas([p.n]);
+  const caja = document.querySelector('#panel .ficha');
+  if (mapa === 'es') {
+    const ciudad = CIUDADES.includes(p.c);
+    caja.innerHTML = '<h3>' + p.n + '</h3>' + (ciudad
+      ? '<p><b>Ciudad autónoma</b> (no pertenece a ninguna comunidad). Está en el norte de África.</p>'
+      : '<p>Comunidad autónoma: <b>' + p.c + '</b><br>Capital de la comunidad: <b>' + CAPITAL[p.c] + '</b><br>' +
+        'Provincias de ' + p.c + ': ' + ES.p.filter(q => q.c === p.c).map(q => q.n).join(', ') + '</p>');
+  } else {
+    caja.innerHTML = '<h3>' + p.n + '</h3><p>Es uno de los 27 países de la Unión Europea.</p>';
+  }
+}
+
+// ---------- Rondas ----------
+function nuevaRonda() {
+  let lista;
+  if (modo === 'dondeCA') lista = CCAA.concat(CIUDADES);
+  else lista = zonasFiltro().map(p => p.n);
+  lista = baraja(lista);
+  const total = Math.min(lista.length, 10);
+  ronda = { cola: lista.slice(0, total), total: total, hechas: 0, aciertos: 0, fallos: [], intento: 0, racha: 0, actual: null, bloqueado: false };
+  siguiente();
+}
+function siguiente() {
+  colorea();
+  if (!ronda.cola.length) return finRonda();
+  ronda.actual = ronda.cola.shift(); ronda.intento = 0; ronda.bloqueado = false;
+  const a = ronda.actual, art = mapa === 'es' ? (modo === 'dondeCA' ? 'la comunidad' : 'la provincia') : 'el país';
+  let h = '<div class="marcador"><span>Pregunta ' + (ronda.hechas + 1) + ' de ' + ronda.total + '</span><span>⭐ ' + ronda.aciertos + ' · 🔥 ' + ronda.racha + '</span></div>';
+  if (modo === 'donde') h += '<div class="pregunta">Toca en el mapa ' + art + ':<br><b>' + a + '</b></div>';
+  if (modo === 'dondeCA') { h += '<div class="pregunta">Toca cualquier provincia de:<br><b>' + a + '</b></div>'; }
+  if (modo === 'cual' || modo === 'escribe') { marca(a, 'objetivo'); h += '<div class="pregunta">¿Cómo se llama ' + (mapa === 'es' ? 'la provincia' : 'el país') + ' <span style="background:var(--amarillo);padding:0 6px;border-radius:6px">amarillo</span>?</div>'; }
+  if (modo === 'comunidad') { marca(a, 'objetivo'); h += '<div class="pregunta">¿De qué comunidad autónoma es<br><b>' + a + '</b>?</div>'; }
+  if (modo === 'cual' || modo === 'comunidad') {
+    let ops;
+    if (modo === 'cual') {
+      const pool = mapa === 'es' ? cercanas(a) : UE.p.filter(p => p.n && p.n !== a).map(p => p.n);
+      ops = baraja([a].concat(baraja(pool).slice(0, 3)));
+    } else {
+      const ok = caDe(a);
+      ops = baraja([ok].concat(baraja(CCAA.concat(['Ciudad autónoma']).filter(c => c !== ok)).slice(0, 3)));
+    }
+    h += '<div class="opciones">' + ops.map(o => '<button data-o="' + o + '">' + o + '</button>').join('') + '</div>';
+  }
+  if (modo === 'escribe') h += '<div class="escribe"><input id="txt" autocomplete="off" autocapitalize="words" placeholder="Escribe el nombre…"><button class="btn" id="ok">✓</button></div>';
+  h += '<div class="aviso" id="aviso"></div>';
+  $('#panel').innerHTML = h;
+  document.querySelectorAll('.opciones button').forEach(b => b.onclick = () => responde(b.dataset.o, b));
+  if (modo === 'escribe') {
+    const t = $('#txt'); t.focus();
+    $('#ok').onclick = () => responde(t.value);
+    t.onkeydown = e => { if (e.key === 'Enter') responde(t.value); };
+  }
+}
+function caDe(n) { const p = ES.p.find(q => q.n === n); return CIUDADES.includes(p.c) ? 'Ciudad autónoma' : p.c; }
+function cercanas(n) {
+  const p = ES.p.find(q => q.n === n);
+  return ES.p.filter(q => q.n !== n).sort((x, y) => Math.hypot(x.x - p.x, x.y - p.y) - Math.hypot(y.x - p.x, y.y - p.y)).slice(0, 8).map(q => q.n);
+}
+function aviso(txt, tipo) { const a = $('#aviso'); a.className = 'aviso ' + tipo; a.innerHTML = txt; }
+
+function toca(p) {
+  if (!p || !p.n) return;
+  if (modo === 'explorar') return fichaExplorar(p);
+  if (!ronda || ronda.bloqueado) return;
+  if (modo === 'donde') responde(p.n, null, p);
+  else if (modo === 'dondeCA') responde(p.c, null, p);
+}
+
+function responde(r, boton, p) {
+  if (ronda.bloqueado) return;
+  const a = ronda.actual;
+  let correcto, bueno = a;
+  if (modo === 'comunidad') { bueno = caDe(a); correcto = r === bueno; }
+  else if (modo === 'escribe') {
+    if (!r.trim()) return;
+    correcto = quita(r) === quita(a) || alias(a).some(x => quita(x) === quita(r));
+  } else correcto = r === a;
+
+  if (correcto) {
+    ronda.bloqueado = true;
+    if (ronda.intento === 0) { ronda.aciertos++; ronda.racha++; } else { ronda.racha = 0; }
+    if (boton) boton.classList.add('ok');
+    if (modo === 'dondeCA') marcaComunidad(a, 'bien'); else marca(a, 'bien');
+    let txt = ronda.intento === 0 ? pick(['¡Muy bien! 🎉', '¡Genial! ⭐', '¡Eso es! 💪', '¡Crack! 🏉']) : '¡Ahora sí! 👍';
+    if (modo === 'escribe' && r.trim() !== a) txt += '<br>Se escribe así: <b>' + a + '</b>';
+    if (modo === 'comunidad' && bueno !== 'Ciudad autónoma') txt += '<br>' + a + ' es de <b>' + bueno + '</b>.';
+    aviso(txt, 'ok');
+    ronda.hechas++;
+    setTimeout(siguiente, ronda.intento === 0 ? 1100 : 1700);
+  } else {
+    ronda.intento++; ronda.racha = 0;
+    if (boton) { boton.classList.add('ko'); boton.disabled = true; }
+    if (p) { const el = document.querySelector('#svg path.t[data-i="' + datos().p.indexOf(p) + '"]'); if (el) { el.classList.add('mal'); setTimeout(() => el.classList.remove('mal'), 900); } }
+    let pista = '';
+    if (modo === 'donde' && p) pista = 'Eso es <b>' + p.n + '</b>' + (mapa === 'es' ? ' (' + p.c + ')' : '') + '. ';
+    if (modo === 'dondeCA' && p) pista = 'Eso es ' + p.n + ', de <b>' + p.c + '</b>. ';
+    if (ronda.intento >= 2) {
+      ronda.bloqueado = true;
+      if (!ronda.fallos.includes(a)) ronda.fallos.push(a);
+      ronda.cola.push(a); ronda.total++;
+      if (modo === 'dondeCA') marcaComunidad(a, 'revela'); else marca(a, 'revela');
+      let sol = modo === 'comunidad' ? (bueno === 'Ciudad autónoma' ? a + ' es una ciudad autónoma.' : a + ' es de <b>' + bueno + '</b>.')
+        : (modo === 'dondeCA' ? 'Mira dónde está <b>' + a + '</b> (en azul).' : 'Es <b>' + a + '</b>. Mira dónde está (en azul).');
+      aviso(pista + sol + '<br>Te la volveré a preguntar al final.', 'info');
+      if (modo !== 'donde' && modo !== 'dondeCA') pintaEtiquetas([a]);
+      ronda.hechas++;
+      setTimeout(siguiente, 2600);
+    } else {
+      let txt = pista + 'Casi… inténtalo otra vez.';
+      if (modo === 'escribe') txt = 'Mmm, no. ' + pistaEscribe(a);
+      if (modo === 'donde' && mapa === 'es') txt = pista + 'Pista: está en <b>' + ES.p.find(q => q.n === a).c + '</b>.';
+      aviso(txt, 'ko');
+    }
+  }
+}
+function alias(n) {
+  return ({ 'A Coruña':['La Coruña','Coruña'], 'Vizcaya':['Bizkaia'], 'Guipúzcoa':['Gipuzkoa'], 'Álava':['Araba'], 'Ourense':['Orense'],
+    'Girona':['Gerona'], 'Lleida':['Lérida'], 'Islas Baleares':['Baleares','Illes Balears'], 'Comunidad de Madrid':['Madrid'],
+    'República Checa':['Chequia'], 'Países Bajos':['Holanda'] })[n] || [];
+}
+function pistaEscribe(a) { return 'Empieza por <b>' + a[0] + '</b> y tiene ' + a.replace(/ /g, '').length + ' letras.'; }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+function finRonda() {
+  const base = ronda.total - ronda.fallos.length; // preguntas distintas
+  const pct = Math.round(100 * ronda.aciertos / Math.max(1, base));
+  const est = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 40 ? 1 : 0;
+  const clave = mapa + '.' + modo + '.' + (mapa === 'es' && modo !== 'dondeCA' ? filtro : 'todas');
+  const antes = guardado[clave] || 0;
+  if (est > antes) { guardado[clave] = est; guardar(); }
+  $('#panel').innerHTML = '<div class="final"><h3>' + (est === 3 ? '¡Ronda perfecta, ' + NOMBRE + '! 🏆' : est === 2 ? '¡Muy bien, ' + NOMBRE + '!' : '¡Sigue practicando!') + '</h3>' +
+    '<div class="estrellas">' + '⭐'.repeat(est) + '☆'.repeat(3 - est) + '</div>' +
+    '<p style="text-align:center">Acertaste a la primera <b>' + ronda.aciertos + '</b> de <b>' + base + '</b>.</p>' +
+    (ronda.fallos.length ? '<p>Repasa estas:</p><div class="chips">' + ronda.fallos.map(f => '<span class="chip">' + f + '</span>').join('') + '</div>' : '') +
+    '<div class="record">Tu mejor marca aquí: ' + '⭐'.repeat(Math.max(est, antes)) + '</div>' +
+    '<div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="otra">Otra ronda</button><button class="btn sec" id="explo">📖 Explorar</button></div></div>';
+  $('#otra').onclick = nuevaRonda;
+  $('#explo').onclick = () => { modo = 'explorar'; inicia(); };
+}
+
+// ---------- Arranque ----------
+document.querySelectorAll('.mapas button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.mapas button').forEach(x => x.classList.toggle('on', x === b));
+  mapa = b.dataset.mapa; if (!MODOS[mapa].some(m => m[0] === modo)) modo = 'explorar';
+  filtro = 'todas'; pintaMapa(); inicia();
+});
+if (params.get('mapa') === 'ue') { mapa = 'ue'; document.querySelectorAll('.mapas button').forEach(x => x.classList.toggle('on', x.dataset.mapa === 'ue')); }
+pintaMapa(); inicia();
+</script>
+</body>
+</html>
